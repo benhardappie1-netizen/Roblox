@@ -1,0 +1,361 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Whole-app color theme tokens (Light Mode: crisp tinted frame + airy canvas + elevated cards) */
+:root[data-app-theme="pink"] {
+  --app-chrome: #f6dfec;
+  --app-chrome-border: #e8c3d8;
+  --app-bg: #fcf1f7;
+  --app-surface: #fff9fc;
+  --app-surface-2: #f8e4f0;
+  --app-border: #edd0e0;
+}
+:root[data-app-theme="green"] {
+  --app-chrome: #d7efe4;
+  --app-chrome-border: #b8dfcd;
+  --app-bg: #eefaf4;
+  --app-surface: #f7fdfa;
+  --app-surface-2: #ddf2e8;
+  --app-border: #c5e6d7;
+}
+:root[data-app-theme="sky"] {
+  --app-chrome: #d9ecfa;
+  --app-chrome-border: #bad9f0;
+  --app-bg: #f0f7fd;
+  --app-surface: #f8fcff;
+  --app-surface-2: #dfeffb;
+  --app-border: #c6e0f3;
+}
+:root[data-app-theme="purple"] {
+  --app-chrome: #e5dcf7;
+  --app-chrome-border: #cfc0eb;
+  --app-bg: #f4f0fc;
+  --app-surface: #faf8ff;
+  --app-surface-2: #eae2f8;
+  --app-border: #d8ccef;
+}
+:root[data-app-theme="ocean"] {
+  --app-chrome: #d3ecef;
+  --app-chrome-border: #b0dce1;
+  --app-bg: #edf8f9;
+  --app-surface: #f6fcfd;
+  --app-surface-2: #d9eef1;
+  --app-border: #bfe2e6;
+}
+:root[data-app-theme="sunset"] {
+  --app-chrome: #f9e2d2;
+  --app-chrome-border: #ecc8b0;
+  --app-bg: #fef4ec;
+  --app-surface: #fffaf6;
+  --app-surface-2: #fae6d8;
+  --app-border: #f0d3be;
+}
+:root[data-app-theme="gold"] {
+  --app-chrome: #f5e8c2;
+  --app-chrome-border: #e4d19d;
+  --app-bg: #fdf8e8;
+  --app-surface: #fffdf5;
+  --app-surface-2: #f7eccd;
+  --app-border: #eadab0;
+}
+:root[data-app-theme="red"] {
+  --app-chrome: #f6dadb;
+  --app-chrome-border: #e5bcbe;
+  --app-bg: #fdf1f1;
+  --app-surface: #fff8f8;
+  --app-surface-2: #f7e0e1;
+  --app-border: #ebc8ca;
+}
+:root[data-app-theme="indigo"] {
+  --app-chrome: #dde2f8;
+  --app-chrome-border: #c1caee;
+  --app-bg: #f0f2fc;
+  --app-surface: #f8f9ff;
+  --app-surface-2: #e2e6f9;
+  --app-border: #cdd4f2;
+}
+:root[data-app-theme="mint"] {
+  --app-chrome: #d4f0eb;
+  --app-chrome-border: #b3e0d8;
+  --app-bg: #edf9f7;
+  --app-surface: #f6fdfc;
+  --app-surface-2: #daf2ee;
+  --app-border: #c0e6df;
+}
+:root[data-app-theme="slate"] {
+  --app-chrome: #dde3ec;
+  --app-chrome-border: #c5cedc;
+  --app-bg: #eff3f8;
+  --app-surface: #f7f9fc;
+  --app-surface-2: #e2e8f0;
+  --app-border: #cfd7e3;
+}
+:root[data-app-theme="coral"] {
+  --app-chrome: #f9dedb;
+  --app-chrome-border: #ecc1bc;
+  --app-bg: #fef2f0;
+  --app-surface: #fff9f8;
+  --app-surface-2: #fae2df;
+  --app-border: #f0ccc8;
+}
+:root[data-app-theme="lime"] {
+  --app-chrome: #e1f1cc;
+  --app-chrome-border: #c8e0a7;
+  --app-bg: #f4fae9;
+  --app-surface: #fafdf4;
+  --app-surface-2: #e6f3d3;
+  --app-border: #d2e6b6;
+}
+:root[data-app-theme="lavender"] {
+  --app-chrome: #ebe1f7;
+  --app-chrome-border: #d9c8ec;
+  --app-bg: #f7f2fc;
+  --app-surface: #fcf9ff;
+  --app-surface-2: #efe6f9;
+  --app-border: #e1d4f0;
+}
+:root[data-app-theme="berry"] {
+  --app-chrome: #f1d8ec;
+  --app-chrome-border: #e0b8d8;
+  --app-bg: #fbf0f9;
+  --app-surface: #fef8fd;
+  --app-surface-2: #f3deef;
+  --app-border: #e6c6e0;
+}
+
+/* Whole-app color theme tokens (Dark Mode: rich grounded frame + velvety canvas + cohesive lifted surfaces) */
+:root.dark[data-app-theme="pink"] {
+  --app-chrome: #160c13;
+  --app-chrome-border: #2e1927;
+  --app-bg: #1e111a;
+  --app-surface: #271722;
+  --app-surface-2: #321f2c;
+  --app-border: #422839;
+}
+:root.dark[data-app-theme="green"] {
+  --app-chrome: #0a1511;
+  --app-chrome-border: #172e25;
+  --app-bg: #0f1e18;
+  --app-surface: #152820;
+  --app-surface-2: #1c342a;
+  --app-border: #254437;
+}
+:root.dark[data-app-theme="sky"] {
+  --app-chrome: #0b141d;
+  --app-chrome-border: #182a3b;
+  --app-bg: #101c28;
+  --app-surface: #162635;
+  --app-surface-2: #1e3144;
+  --app-border: #284158;
+}
+:root.dark[data-app-theme="purple"] {
+  --app-chrome: #120d1c;
+  --app-chrome-border: #261c3b;
+  --app-bg: #191228;
+  --app-surface: #221934;
+  --app-surface-2: #2c2143;
+  --app-border: #3a2b57;
+}
+:root.dark[data-app-theme="ocean"] {
+  --app-chrome: #081519;
+  --app-chrome-border: #142c34;
+  --app-bg: #0d1e24;
+  --app-surface: #132830;
+  --app-surface-2: #1a343d;
+  --app-border: #22444f;
+}
+:root.dark[data-app-theme="sunset"] {
+  --app-chrome: #180f0a;
+  --app-chrome-border: #332016;
+  --app-bg: #22150e;
+  --app-surface: #2c1c13;
+  --app-surface-2: #38251a;
+  --app-border: #493022;
+}
+:root.dark[data-app-theme="gold"] {
+  --app-chrome: #161209;
+  --app-chrome-border: #2f2613;
+  --app-bg: #1f190c;
+  --app-surface: #292212;
+  --app-surface-2: #352b18;
+  --app-border: #45381f;
+}
+:root.dark[data-app-theme="red"] {
+  --app-chrome: #180b0d;
+  --app-chrome-border: #34181d;
+  --app-bg: #211013;
+  --app-surface: #2b161a;
+  --app-surface-2: #371d22;
+  --app-border: #48262d;
+}
+:root.dark[data-app-theme="indigo"] {
+  --app-chrome: #0c0e1d;
+  --app-chrome-border: #1b203d;
+  --app-bg: #121528;
+  --app-surface: #181d35;
+  --app-surface-2: #212645;
+  --app-border: #2b335a;
+}
+:root.dark[data-app-theme="mint"] {
+  --app-chrome: #091514;
+  --app-chrome-border: #152e2b;
+  --app-bg: #0e1e1d;
+  --app-surface: #142826;
+  --app-surface-2: #1b3432;
+  --app-border: #244441;
+}
+:root.dark[data-app-theme="slate"] {
+  --app-chrome: #0b1018;
+  --app-chrome-border: #1d2736;
+  --app-bg: #101722;
+  --app-surface: #16202e;
+  --app-surface-2: #1f2b3d;
+  --app-border: #2a3a52;
+}
+:root.dark[data-app-theme="coral"] {
+  --app-chrome: #190e0e;
+  --app-chrome-border: #351e1e;
+  --app-bg: #231414;
+  --app-surface: #2d1b1b;
+  --app-surface-2: #392323;
+  --app-border: #4a2e2e;
+}
+:root.dark[data-app-theme="lime"] {
+  --app-chrome: #0f1609;
+  --app-chrome-border: #203014;
+  --app-bg: #151f0d;
+  --app-surface: #1d2912;
+  --app-surface-2: #263519;
+  --app-border: #324621;
+}
+:root.dark[data-app-theme="lavender"] {
+  --app-chrome: #15101e;
+  --app-chrome-border: #2c223d;
+  --app-bg: #1c1528;
+  --app-surface: #251d34;
+  --app-surface-2: #302643;
+  --app-border: #3f3257;
+}
+:root.dark[data-app-theme="berry"] {
+  --app-chrome: #170b18;
+  --app-chrome-border: #311834;
+  --app-bg: #201022;
+  --app-surface: #29162c;
+  --app-surface-2: #351d39;
+  --app-border: #46264b;
+}
+
+/* Apply active whole-app theme to shell chrome, canvas, cards, inputs, and borders */
+:root[data-app-theme]:not([data-app-theme="default"]) body,
+:root[data-app-theme]:not([data-app-theme="default"]) .bg-\[\#F2F4F5\],
+:root.dark[data-app-theme]:not([data-app-theme="default"]) .dark\:bg-\[\#121215\],
+:root.dark[data-app-theme]:not([data-app-theme="default"]) .dark\:bg-\[\#111216\] {
+  background-color: var(--app-bg);
+}
+
+:root[data-app-theme]:not([data-app-theme="default"]) header,
+:root[data-app-theme]:not([data-app-theme="default"]) aside > div > div,
+:root[data-app-theme]:not([data-app-theme="default"]) aside > div > div > nav,
+:root[data-app-theme]:not([data-app-theme="default"]) aside > div > div > div {
+  background-color: var(--app-chrome);
+  border-color: var(--app-chrome-border);
+}
+
+:root[data-app-theme]:not([data-app-theme="default"]) .bg-white,
+:root.dark[data-app-theme]:not([data-app-theme="default"]) .dark\:bg-\[\#191B1F\],
+:root.dark[data-app-theme]:not([data-app-theme="default"]) .dark\:bg-\[\#191B20\],
+:root.dark[data-app-theme]:not([data-app-theme="default"]) .dark\:bg-\[\#15171C\],
+:root.dark[data-app-theme]:not([data-app-theme="default"]) .dark\:bg-\[\#1E2026\],
+:root.dark[data-app-theme]:not([data-app-theme="default"]) .dark\:bg-\[\#1F2127\],
+:root.dark[data-app-theme]:not([data-app-theme="default"]) .dark\:bg-\[\#1F2128\] {
+  background-color: var(--app-surface);
+}
+
+:root[data-app-theme]:not([data-app-theme="default"]) .bg-neutral-50,
+:root[data-app-theme]:not([data-app-theme="default"]) .bg-neutral-100,
+:root[data-app-theme]:not([data-app-theme="default"]) .bg-\[\#E3E5EA\],
+:root.dark[data-app-theme]:not([data-app-theme="default"]) .dark\:bg-\[\#23252B\],
+:root.dark[data-app-theme]:not([data-app-theme="default"]) .dark\:bg-\[\#24262B\],
+:root.dark[data-app-theme]:not([data-app-theme="default"]) .dark\:bg-\[\#25272D\],
+:root.dark[data-app-theme]:not([data-app-theme="default"]) .dark\:bg-\[\#2A2D34\],
+:root.dark[data-app-theme]:not([data-app-theme="default"]) .dark\:bg-\[\#2A2D35\],
+:root.dark[data-app-theme]:not([data-app-theme="default"]) .dark\:bg-\[\#2B2D33\] {
+  background-color: var(--app-surface-2);
+}
+
+:root[data-app-theme]:not([data-app-theme="default"]) .border-neutral-200,
+:root.dark[data-app-theme]:not([data-app-theme="default"]) .dark\:border-\[\#26282E\],
+:root.dark[data-app-theme]:not([data-app-theme="default"]) .dark\:border-\[\#2E313A\],
+:root.dark[data-app-theme]:not([data-app-theme="default"]) .dark\:border-\[\#2E3138\],
+:root.dark[data-app-theme]:not([data-app-theme="default"]) .dark\:border-\[\#2E313B\],
+:root.dark[data-app-theme]:not([data-app-theme="default"]) .dark\:border-\[\#2C2F38\],
+:root.dark[data-app-theme]:not([data-app-theme="default"]) .dark\:border-\[\#2F323C\] {
+  border-color: var(--app-border);
+}
+
+:root[data-app-theme]:not([data-app-theme="default"]) .border-\[\#F2F4F5\],
+:root.dark[data-app-theme]:not([data-app-theme="default"]) .dark\:border-\[\#121215\] {
+  border-color: var(--app-bg);
+}
+
+:root[data-app-theme]:not([data-app-theme="default"]) .ring-\[\#F2F4F5\],
+:root.dark[data-app-theme]:not([data-app-theme="default"]) .dark\:ring-\[\#121215\] {
+  --tw-ring-color: var(--app-bg);
+}
+
+/* Game details full-bleed banner fade seamlessly matching default and all 15 themes */
+.game-hero-fade {
+  background: linear-gradient(
+    to bottom,
+    rgba(242, 244, 245, 0) 0%,
+    rgba(242, 244, 245, 0.25) 36%,
+    rgba(242, 244, 245, 0.88) 70%,
+    #f2f4f5 100%
+  );
+}
+:root.dark .game-hero-fade {
+  background: linear-gradient(
+    to bottom,
+    rgba(18, 18, 21, 0) 0%,
+    rgba(18, 18, 21, 0.32) 36%,
+    rgba(18, 18, 21, 0.9) 70%,
+    #121215 100%
+  );
+}
+:root[data-app-theme]:not([data-app-theme="default"]) .game-hero-fade {
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    color-mix(in srgb, var(--app-bg) 28%, transparent) 36%,
+    color-mix(in srgb, var(--app-bg) 90%, transparent) 70%,
+    var(--app-bg) 100%
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "My Roblox Simulator",
+  "description": "A private Roblox-inspired gaming simulator with playable mini-games, simulated Robux transfers, and live public player search.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
