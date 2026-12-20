@@ -274,14 +274,19 @@
 }
 
 :root[data-app-theme]:not([data-app-theme="default"]) header,
-:root[data-app-theme]:not([data-app-theme="default"]) aside > div > div,
-:root[data-app-theme]:not([data-app-theme="default"]) aside > div > div > nav,
-:root[data-app-theme]:not([data-app-theme="default"]) aside > div > div > div {
+:root[data-app-theme]:not([data-app-theme="default"]) [data-app-chrome],
+:root[data-app-theme]:not([data-app-theme="default"]) aside[data-app-drawer] {
   background-color: var(--app-chrome);
   border-color: var(--app-chrome-border);
 }
 
+:root[data-app-theme]:not([data-app-theme="default"]) [data-app-chrome] > div {
+  border-color: var(--app-chrome-border);
+}
+
 :root[data-app-theme]:not([data-app-theme="default"]) .bg-white,
+:root.dark[data-app-theme]:not([data-app-theme="default"]) .dark\:bg-\[\#121316\],
+:root.dark[data-app-theme]:not([data-app-theme="default"]) .dark\:bg-\[\#17181C\],
 :root.dark[data-app-theme]:not([data-app-theme="default"]) .dark\:bg-\[\#191B1F\],
 :root.dark[data-app-theme]:not([data-app-theme="default"]) .dark\:bg-\[\#191B20\],
 :root.dark[data-app-theme]:not([data-app-theme="default"]) .dark\:bg-\[\#15171C\],
@@ -293,10 +298,14 @@
 
 :root[data-app-theme]:not([data-app-theme="default"]) .bg-neutral-50,
 :root[data-app-theme]:not([data-app-theme="default"]) .bg-neutral-100,
+:root[data-app-theme]:not([data-app-theme="default"]) .bg-neutral-200,
 :root[data-app-theme]:not([data-app-theme="default"]) .bg-\[\#E3E5EA\],
+:root.dark[data-app-theme]:not([data-app-theme="default"]) .dark\:bg-\[\#1C1E24\],
 :root.dark[data-app-theme]:not([data-app-theme="default"]) .dark\:bg-\[\#23252B\],
 :root.dark[data-app-theme]:not([data-app-theme="default"]) .dark\:bg-\[\#24262B\],
 :root.dark[data-app-theme]:not([data-app-theme="default"]) .dark\:bg-\[\#25272D\],
+:root.dark[data-app-theme]:not([data-app-theme="default"]) .dark\:bg-\[\#272930\],
+:root.dark[data-app-theme]:not([data-app-theme="default"]) .dark\:bg-\[\#272A32\],
 :root.dark[data-app-theme]:not([data-app-theme="default"]) .dark\:bg-\[\#2A2D34\],
 :root.dark[data-app-theme]:not([data-app-theme="default"]) .dark\:bg-\[\#2A2D35\],
 :root.dark[data-app-theme]:not([data-app-theme="default"]) .dark\:bg-\[\#2B2D33\] {
@@ -304,6 +313,8 @@
 }
 
 :root[data-app-theme]:not([data-app-theme="default"]) .border-neutral-200,
+:root.dark[data-app-theme]:not([data-app-theme="default"]) .dark\:border-\[\#23252C\],
+:root.dark[data-app-theme]:not([data-app-theme="default"]) .dark\:border-\[\#24262D\],
 :root.dark[data-app-theme]:not([data-app-theme="default"]) .dark\:border-\[\#26282E\],
 :root.dark[data-app-theme]:not([data-app-theme="default"]) .dark\:border-\[\#2E313A\],
 :root.dark[data-app-theme]:not([data-app-theme="default"]) .dark\:border-\[\#2E3138\],
@@ -321,6 +332,12 @@
 :root[data-app-theme]:not([data-app-theme="default"]) .ring-\[\#F2F4F5\],
 :root.dark[data-app-theme]:not([data-app-theme="default"]) .dark\:ring-\[\#121215\] {
   --tw-ring-color: var(--app-bg);
+}
+
+/* Keep the key system strictly blue and white regardless of selected app theme */
+:root[data-app-theme]:not([data-app-theme="default"]) [data-key-system].bg-white,
+:root[data-app-theme]:not([data-app-theme="default"]) [data-key-system] .bg-white {
+  background-color: #ffffff;
 }
 
 /* Game details full-bleed banner fade seamlessly matching default and all 15 themes */

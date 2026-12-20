@@ -4,6 +4,7 @@ export type AccessRole = 'visitor' | 'owner';
 // (never persisted to localStorage or sessionStorage).
 let currentAccessToken: string | null = null;
 let currentAccessRole: AccessRole | null = null;
+let currentSessionExpiresAt: number | null = null;
 let onUnauthorizedCallback: ((message?: string) => void) | null = null;
 
 export function getAccessToken(): string | null {
@@ -14,14 +15,24 @@ export function getAccessRole(): AccessRole | null {
   return currentAccessRole;
 }
 
-export function setAccessToken(token: string | null, role: AccessRole | null = null): void {
+export function getSessionExpiresAt(): number | null {
+  return currentSessionExpiresAt;
+}
+
+export function setAccessToken(
+  token: string | null,
+  role: AccessRole | null = null,
+  expiresAt: number | null = null,
+): void {
   currentAccessToken = token;
   currentAccessRole = token ? role : null;
+  currentSessionExpiresAt = token ? expiresAt : null;
 }
 
 export function clearAccessSession(): void {
   currentAccessToken = null;
   currentAccessRole = null;
+  currentSessionExpiresAt = null;
 }
 
 export function setUnauthorizedHandler(handler: ((message?: string) => void) | null): void {
@@ -32,6 +43,7 @@ export async function lockAccessSession(): Promise<void> {
   const token = currentAccessToken;
   currentAccessToken = null;
   currentAccessRole = null;
+  currentSessionExpiresAt = null;
   if (token) {
     try {
       await globalThis.fetch('/api/access/logout', {

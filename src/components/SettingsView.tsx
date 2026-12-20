@@ -445,33 +445,36 @@ export function SettingsView({
 
       {/* Owner Access Key Controls (visible only when unlocked with the Owner Key) */}
       {isOwner && (
-        <section className="rounded-2xl bg-white dark:bg-[#191B20] border border-amber-500/35 p-6 space-y-4">
+        <section
+          data-key-system="true"
+          className="rounded-2xl bg-white border border-blue-200 shadow-[0_8px_30px_rgba(37,99,235,0.08)] p-6 space-y-4 text-slate-900"
+        >
           <div className="flex items-start justify-between gap-3">
             <div className="space-y-0.5">
-              <h2 className="font-display font-bold text-base text-neutral-900 dark:text-white inline-flex items-center gap-2">
-                <Crown className="w-4 h-4 text-amber-500" />
+              <h2 className="font-display font-bold text-base text-slate-900 inline-flex items-center gap-2">
+                <Crown className="w-4 h-4 text-blue-600" />
                 Owner Key Controls
               </h2>
-              <p className="text-xs text-neutral-500 dark:text-neutral-400">
+              <p className="text-xs text-slate-500">
                 Manage the separate visitor access key and active visitor sessions.
               </p>
             </div>
             {ownerInfo && (
-              <span className="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-700 dark:text-amber-300 tabular-nums shrink-0">
+              <span className="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-blue-50 border border-blue-200 text-blue-700 tabular-nums shrink-0">
                 {ownerInfo.visitorSessions} visitor{ownerInfo.visitorSessions === 1 ? '' : 's'} active
               </span>
             )}
           </div>
 
           {ownerInfo?.accessSource === 'env' ? (
-            <p className="text-xs text-neutral-600 dark:text-neutral-400 rounded-xl bg-neutral-50 dark:bg-[#111216] border border-neutral-200 dark:border-neutral-800 px-3.5 py-2.5">
-              The visitor key is currently managed by <span className="font-semibold">APP_ACCESS_KEY</span> in your server Secrets. Update it there to rotate the visitor key.
+            <p className="text-xs text-slate-600 rounded-xl bg-[#F4F8FF] border border-blue-100 px-3.5 py-2.5">
+              The visitor key is currently managed by <span className="font-semibold text-blue-800">APP_ACCESS_KEY</span> in your server Secrets. Update it there to rotate the visitor key.
             </p>
           ) : (
             <form onSubmit={handleUpdateVisitorKey} className="space-y-3">
               <div className="flex flex-col sm:flex-row gap-2.5">
                 <div className="relative flex-1">
-                  <KeyRound className="w-4 h-4 text-neutral-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <KeyRound className="w-4 h-4 text-blue-500 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
                   <input
                     type="password"
                     autoComplete="off"
@@ -481,37 +484,37 @@ export function SettingsView({
                       setOwnerMsg(null);
                     }}
                     placeholder="New visitor access key (min 4 chars)"
-                    className="w-full h-10 pl-9 pr-3.5 rounded-xl bg-neutral-50 dark:bg-[#111216] border border-neutral-200 dark:border-neutral-700 text-sm text-neutral-900 dark:text-white placeholder:text-neutral-400"
+                    className="w-full h-10 pl-9 pr-3.5 rounded-xl bg-[#F8FBFF] border border-blue-200 focus:border-blue-600 focus:outline-none text-sm text-slate-900 placeholder:text-slate-400 transition-colors"
                   />
                 </div>
                 <button
                   type="submit"
                   disabled={ownerBusy}
-                  className="h-10 px-4 rounded-xl bg-amber-500 hover:bg-amber-600 disabled:opacity-60 text-white text-xs font-semibold whitespace-nowrap transition-colors"
+                  className="h-10 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-60 text-white text-xs font-semibold whitespace-nowrap transition-colors"
                 >
                   Update Visitor Key
                 </button>
               </div>
-              <label className="inline-flex items-center gap-2 text-xs text-neutral-600 dark:text-neutral-400 cursor-pointer">
+              <label className="inline-flex items-center gap-2 text-xs text-slate-600 cursor-pointer">
                 <input
                   type="checkbox"
                   checked={revokeOnChange}
                   onChange={(e) => setRevokeOnChange(e.target.checked)}
-                  className="rounded border-neutral-300"
+                  className="rounded border-blue-300 text-blue-600 focus:ring-blue-500"
                 />
                 Sign out current visitors when changing the key
               </label>
             </form>
           )}
 
-          {/* Timed License Key Generator (1h / 10h / 24h / 3d / 7d) */}
-          <div className="space-y-4 pt-3 border-t border-neutral-100 dark:border-neutral-800">
+          {/* Timed License Key Generator (1h / 10h / 24h / 3d / 7d / lifetime) */}
+          <div className="space-y-4 pt-3 border-t border-blue-100">
             <div className="space-y-0.5">
-              <h3 className="font-display font-bold text-sm text-neutral-900 dark:text-white inline-flex items-center gap-1.5">
-                <Clock className="w-4 h-4 text-cyan-500" />
+              <h3 className="font-display font-bold text-sm text-slate-900 inline-flex items-center gap-1.5">
+                <Clock className="w-4 h-4 text-blue-600" />
                 Timed Keys
               </h3>
-              <p className="text-xs text-neutral-500 dark:text-neutral-400">
+              <p className="text-xs text-slate-500">
                 Create keys that expire automatically after first use.
               </p>
             </div>
@@ -528,9 +531,9 @@ export function SettingsView({
                       className={`h-9 rounded-xl text-xs font-bold transition-colors border ${
                         active
                           ? opt.value === 'lifetime'
-                            ? 'bg-gradient-to-r from-amber-500 to-orange-500 text-white border-transparent shadow-xs'
-                            : 'bg-gradient-to-r from-[#18C8E8] to-[#7C3AED] text-white border-transparent shadow-xs'
-                          : 'bg-neutral-50 dark:bg-[#111216] border-neutral-200 dark:border-neutral-700 text-neutral-700 dark:text-neutral-300 hover:border-cyan-500/50'
+                            ? 'bg-blue-800 text-white border-blue-800 shadow-xs'
+                            : 'bg-blue-600 text-white border-blue-600 shadow-xs'
+                          : 'bg-[#F8FBFF] border-blue-200 text-blue-900 hover:bg-blue-50 hover:border-blue-400'
                       }`}
                     >
                       {opt.label}
@@ -546,12 +549,12 @@ export function SettingsView({
                   value={keyNote}
                   onChange={(e) => setKeyNote(e.target.value)}
                   placeholder="Optional label (e.g. For Alex)"
-                  className="flex-1 h-10 px-3.5 rounded-xl bg-neutral-50 dark:bg-[#111216] border border-neutral-200 dark:border-neutral-700 text-sm text-neutral-900 dark:text-white placeholder:text-neutral-400"
+                  className="flex-1 h-10 px-3.5 rounded-xl bg-[#F8FBFF] border border-blue-200 focus:border-blue-600 focus:outline-none text-sm text-slate-900 placeholder:text-slate-400 transition-colors"
                 />
                 <button
                   type="submit"
                   disabled={ownerBusy}
-                  className="h-10 px-4 rounded-xl bg-gradient-to-r from-[#18C8E8] via-[#4F6AF5] to-[#A12EF8] hover:brightness-110 disabled:opacity-60 text-white text-xs font-bold whitespace-nowrap inline-flex items-center justify-center gap-1.5 transition-all"
+                  className="h-10 px-4 rounded-xl bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-700 hover:to-blue-600 disabled:opacity-60 text-white text-xs font-bold whitespace-nowrap inline-flex items-center justify-center gap-1.5 shadow-[0_6px_18px_rgba(37,99,235,0.24)] transition-all"
                 >
                   <Plus className="w-4 h-4" />
                   Generate Key
@@ -560,33 +563,33 @@ export function SettingsView({
             </form>
 
             {justGenerated && (
-              <div className="rounded-xl bg-cyan-500/10 border border-cyan-500/35 p-3.5 space-y-2">
+              <div className="rounded-xl bg-blue-50 border border-blue-200 p-3.5 space-y-2">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-cyan-700 dark:text-cyan-300">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-blue-700">
                     New {justGenerated.label} Key — Copy now
                   </span>
                   <button
                     type="button"
                     onClick={() => setJustGenerated(null)}
-                    className="text-[11px] text-neutral-500 hover:text-neutral-900 dark:hover:text-white"
+                    className="text-[11px] text-slate-500 hover:text-blue-800"
                   >
                     Dismiss
                   </button>
                 </div>
                 <div className="flex items-center gap-2">
-                  <code className="flex-1 px-3 py-2 rounded-lg bg-white dark:bg-[#0D0F14] border border-cyan-500/30 font-mono text-xs sm:text-sm font-bold text-neutral-900 dark:text-cyan-200 select-all break-all">
+                  <code className="flex-1 px-3 py-2 rounded-lg bg-white border border-blue-200 font-mono text-xs sm:text-sm font-bold text-blue-900 select-all break-all">
                     {justGenerated.key}
                   </code>
                   <button
                     type="button"
                     onClick={() => void handleCopyGenerated()}
-                    className="h-9 px-3 rounded-lg bg-cyan-500 hover:bg-cyan-600 text-white text-xs font-semibold inline-flex items-center gap-1.5 shrink-0 transition-colors"
+                    className="h-9 px-3 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold inline-flex items-center gap-1.5 shrink-0 transition-colors"
                   >
                     {copiedGenerated ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                     {copiedGenerated ? 'Copied' : 'Copy'}
                   </button>
                 </div>
-                <p className="text-[11px] text-neutral-600 dark:text-neutral-400">
+                <p className="text-[11px] text-slate-600">
                   {justGenerated.label === 'Lifetime'
                     ? 'Shown only once for security. This pass never expires unless you revoke or delete it.'
                     : 'Shown only once for security. Its timer starts the first time someone uses it.'}
@@ -599,18 +602,18 @@ export function SettingsView({
                 {timedKeys.map((item) => (
                   <div
                     key={item.id}
-                    className="flex flex-wrap items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-xl bg-neutral-50 dark:bg-[#111216] border border-neutral-200 dark:border-neutral-800"
+                    className="flex flex-wrap items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-xl bg-[#F8FBFF] border border-blue-100"
                   >
                     <div className="min-w-0 space-y-0.5">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <code className="font-mono text-xs font-semibold text-neutral-900 dark:text-white">
+                        <code className="font-mono text-xs font-semibold text-slate-900">
                           {item.maskedKey}
                         </code>
                         <span
                           className={`text-[10px] font-bold px-1.5 py-0.5 rounded ${
                             item.durationTier === 'lifetime'
-                              ? 'bg-amber-500/15 text-amber-700 dark:text-amber-300'
-                              : 'bg-purple-500/15 text-purple-700 dark:text-purple-300'
+                              ? 'bg-blue-800 text-white'
+                              : 'bg-blue-100 text-blue-800'
                           }`}
                         >
                           {item.shortLabel}
@@ -618,10 +621,10 @@ export function SettingsView({
                         <span
                           className={`text-[10px] font-semibold px-1.5 py-0.5 rounded ${
                             item.status === 'active'
-                              ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300'
+                              ? 'bg-blue-600/10 text-blue-700'
                               : item.status === 'unused'
-                                ? 'bg-cyan-500/15 text-cyan-700 dark:text-cyan-300'
-                                : 'bg-red-500/15 text-red-700 dark:text-red-300'
+                                ? 'bg-sky-100 text-sky-700'
+                                : 'bg-rose-100 text-rose-700'
                           }`}
                         >
                           {item.status === 'active'
@@ -638,7 +641,7 @@ export function SettingsView({
                         </span>
                       </div>
                       {item.note && (
-                        <p className="text-[11px] text-neutral-500 dark:text-neutral-400 truncate">
+                        <p className="text-[11px] text-slate-500 truncate">
                           {item.note}
                         </p>
                       )}
@@ -651,7 +654,7 @@ export function SettingsView({
                           disabled={ownerBusy}
                           onClick={() => void handleRevokeTimedKey(item.id)}
                           title="Revoke key"
-                          className="h-7 px-2.5 rounded-lg bg-amber-500/15 hover:bg-amber-500/25 text-amber-700 dark:text-amber-300 text-[11px] font-semibold inline-flex items-center gap-1 transition-colors"
+                          className="h-7 px-2.5 rounded-lg bg-white hover:bg-blue-50 border border-blue-200 text-blue-700 text-[11px] font-semibold inline-flex items-center gap-1 transition-colors"
                         >
                           <Ban className="w-3 h-3" />
                           Revoke
@@ -662,7 +665,7 @@ export function SettingsView({
                         disabled={ownerBusy}
                         onClick={() => void handleDeleteTimedKey(item.id)}
                         aria-label="Delete key"
-                        className="h-7 w-7 rounded-lg bg-neutral-200/70 dark:bg-neutral-800 hover:bg-red-500/15 text-neutral-600 dark:text-neutral-400 hover:text-red-600 dark:hover:text-red-400 inline-flex items-center justify-center transition-colors"
+                        className="h-7 w-7 rounded-lg bg-white border border-blue-100 hover:bg-rose-50 hover:border-rose-200 text-slate-500 hover:text-rose-600 inline-flex items-center justify-center transition-colors"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
@@ -672,18 +675,18 @@ export function SettingsView({
               </div>
             )}
 
-            <p className="text-[11px] text-neutral-500 dark:text-neutral-400">
+            <p className="text-[11px] text-slate-500">
               Generated keys are stored securely in server memory and reset when the server restarts.
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-neutral-100 dark:border-neutral-800">
+          <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-blue-100">
             <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
                 disabled={ownerBusy}
                 onClick={handleRevokeVisitors}
-                className="h-9 px-3.5 rounded-xl bg-neutral-100 dark:bg-neutral-800 hover:bg-neutral-200 dark:hover:bg-neutral-700 disabled:opacity-60 text-xs font-semibold text-neutral-900 dark:text-white inline-flex items-center gap-2 transition-colors"
+                className="h-9 px-3.5 rounded-xl bg-white hover:bg-blue-50 border border-blue-200 disabled:opacity-60 text-xs font-semibold text-blue-800 inline-flex items-center gap-2 transition-colors"
               >
                 <UserX className="w-4 h-4" />
                 Lock Out Active Visitors
@@ -691,7 +694,7 @@ export function SettingsView({
               <button
                 type="button"
                 onClick={() => void lockAccessSession()}
-                className="h-9 px-3.5 rounded-xl bg-neutral-100 dark:bg-neutral-800 hover:bg-neutral-200 dark:hover:bg-neutral-700 text-xs font-semibold text-neutral-900 dark:text-white inline-flex items-center gap-2 transition-colors"
+                className="h-9 px-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-xs font-semibold text-white inline-flex items-center gap-2 transition-colors"
               >
                 <Lock className="w-4 h-4" />
                 Lock Site
@@ -702,8 +705,8 @@ export function SettingsView({
               <p
                 className={`text-xs font-medium ${
                   ownerMsg.type === 'ok'
-                    ? 'text-emerald-600 dark:text-emerald-400'
-                    : 'text-red-600 dark:text-red-400'
+                    ? 'text-blue-700'
+                    : 'text-rose-600'
                 }`}
               >
                 {ownerMsg.text}

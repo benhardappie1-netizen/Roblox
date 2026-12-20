@@ -1010,8 +1010,9 @@ async function createServer() {
   }
 
   const SESSION_TTL_MS = 12 * 60 * 60 * 1000;
+  const LIFETIME_SESSION_TTL_MS = 365 * 24 * 60 * 60 * 1000;
   const sessionSecret = process.env.SESSION_SECRET?.trim() || crypto.randomBytes(32).toString('hex');
-  const activeSessions = new Map<string, { exp: number; role: AccessRole; keyId?: string }>();
+  const activeSessions = new Map<string, { exp: number; role: AccessRole; keyId?: string; isLifetime?: boolean }>();
   const timedKeys = new Map<string, TimedKeyRecord>();
   let claimedKeyHash: { salt: string; hash: string } | null = null;
   let claimedOwnerKeyHash: { salt: string; hash: string } | null = null;
@@ -1143,13 +1144,13 @@ async function createServer() {
 
   const issueAccessToken = (
     role: AccessRole,
-    options?: { exp?: number; keyId?: string },
+    options?: { exp?: number; keyId?: string; isLifetime?: boolean },
   ): string => {
     const sid = crypto.randomBytes(24).toString('base64url');
     const exp = options?.exp ?? Date.now() + SESSION_TTL_MS;
     const payload = `${sid}.${exp}`;
     const sig = crypto.createHmac('sha256', sessionSecret).update(payload).digest('base64url');
-    activeSessions.set(sid, { exp, role, keyId: options?.keyId });
+    activeSessions.set(sid, { exp, role, keyId: options?.keyId, isLifetime: options?.isLifetime });
     if (activeSessions.size > 500) {
       const oldest = activeSessions.keys().next().value;
       if (oldest) activeSessions.delete(oldest);
@@ -1159,7 +1160,7 @@ async function createServer() {
 
   const validateBearerToken = (
     authHeader: string | undefined,
-  ): { sid: string; role: AccessRole; exp: number } | null => {
+  ): { sid: string; role: AccessRole; exp: number | null } | null => {
     if (!authHeader || !authHeader.startsWith('Bearer ')) return null;
     const token = authHeader.slice(7).trim();
     const parts = token.split('.');
@@ -1186,8 +1187,9 @@ async function createServer() {
         activeSessions.delete(sid);
         return null;
       }
+      return { sid, role: session.role, exp: record.expiresAt };
     }
-    return { sid, role: session.role, exp: session.exp };
+    return { sid, role: session.role, exp: session.isLifetime ? null : session.exp };
   };
 
   const requireAccessKey = (req: Request, res: Response, next: () => void) => {
@@ -1295,8 +1297,9 @@ async function createServer() {
           timedMatch.durationMs !== null ? now + timedMatch.durationMs : null;
       }
       timedMatch.useCount += 1;
-      const exp = timedMatch.expiresAt ?? undefined;
-      const token = issueAccessToken('visitor', { exp, keyId: timedMatch.id });
+      const isLifetime = timedMatch.expiresAt === null;
+      const exp = isLifetime ? Date.now() + LIFETIME_SESSION_TTL_MS : timedMatch.expiresAt ?? undefined;
+      const token = issueAccessToken('visitor', { exp, keyId: timedMatch.id, isLifetime });
       res.json({
         ok: true,
         token,
@@ -1864,6 +1867,30 @@ async function createServer() {
     res.json({ player });
   });
 
+  // Return clean JSON 404 for unknown API paths instead of falling through to index.html
+  app.use('/api', (_req: Request, res: Response) => {
+    res.status(404).json({ error: 'API route not found.' });
+  });
+
+  // Global Express error handler (prevents HTML stack traces or hung requests in production)
+  app.use(
+    (
+      err: unknown,
+      _req: Request,
+      res: Response,
+      _next: (e?: unknown) => void,
+    ) => {
+      if (res.headersSent) return;
+      const isBadJson =
+        err instanceof SyntaxError && 'status' in err && (err as { status?: number }).status === 400;
+      if (isBadJson) {
+        res.status(400).json({ error: 'Invalid JSON request body.' });
+        return;
+      }
+      res.status(500).json({ error: 'Internal server error. Please try again.' });
+    },
+  );
+
   // Serve frontend via Vite middleware in development, or static dist/ in production
   if (process.env.NODE_ENV !== 'production') {
     const { createServer: createViteServer } = await import('vite');
@@ -1891,4 +1918,7 @@ async function createServer() {
   });
 }
 
-createServer();
+createServer().catch((err) => {
+  console.error('Failed to start server:', err);
+  process.exit(1);
+});

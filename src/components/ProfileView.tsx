@@ -2,7 +2,6 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertCircle,
   Award,
-  BadgeCheck,
   Calendar,
   Check,
   ChevronRight,
@@ -283,20 +282,6 @@ function formatCompactCount(value: number | undefined): string {
   if (num >= 1_000_000) return `${(num / 1_000_000).toFixed(1)}M`;
   if (num >= 1_000) return `${(num / 1_000).toFixed(1)}K`;
   return num.toLocaleString();
-}
-
-function PlusHexMiniIcon({ className = 'w-3.5 h-3.5' }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden="true">
-      <path
-        d="M5.4 18.2L4.2 17.5C3.5 17.1 3.1 16.3 3.1 15.5V8.5C3.1 7.7 3.5 6.9 4.2 6.5L10.8 2.7C11.5 2.3 12.5 2.3 13.2 2.7L19.8 6.5C20.5 6.9 20.9 7.7 20.9 8.5V15.5C20.9 16.3 20.5 17.1 19.8 17.5L13.2 21.3C12.5 21.7 11.5 21.7 10.8 21.3L9.4 20.5C8.9 20.2 8.6 19.6 8.6 19V10.6C8.6 9.3 9.7 8.2 11 8.2H13.4C14.9 8.2 16 9.3 16 10.8V12.1C16 13.5 14.9 14.6 13.5 14.6H12"
-        stroke="currentColor"
-        strokeWidth="2.1"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
 }
 
 export function ProfileView({

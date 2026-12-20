@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import {
   Send,
-  Gift,
   AlertCircle,
   Check,
   CheckCircle2,
@@ -10,15 +9,12 @@ import {
   ArrowDownLeft,
   ArrowLeft,
   ChevronDown,
-  ChevronRight,
   Info,
   Tag,
   Gamepad2,
   Paintbrush,
   PiggyBank,
-  Sparkles,
   X,
-  History,
   Star,
   Calendar,
   Users,
@@ -183,7 +179,6 @@ function PlusHexIcon({ className = 'w-5 h-5' }: { className?: string }) {
 
 export function RobuxTransferView({
   username,
-  displayName,
   robuxBalance,
   friends,
   transactions,
@@ -194,7 +189,6 @@ export function RobuxTransferView({
   onClaimDaily,
   onBuyRobux,
   onSendTransfer,
-  onOpenPlayerSearch,
 }: RobuxTransferViewProps) {
   // Modals
   const [sendModalOpen, setSendModalOpen] = useState(Boolean(preselectedRecipient));
@@ -354,7 +348,6 @@ export function RobuxTransferView({
   };
 
   const bonusTitle = featuredBonusGame?.name || '[🎄] RIVALS';
-  const bonusIcon = featuredBonusGame?.iconUrl || featuredBonusGame?.thumbnailUrl || null;
   const bonusBackdrop = featuredBonusGame?.thumbnailUrl || featuredBonusGame?.iconUrl || null;
 
   const handleReviewTransfer = (e: React.FormEvent) => {

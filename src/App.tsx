@@ -1,19 +1,34 @@
-import { useEffect, useState, useCallback, useMemo } from 'react';
+import { Suspense, lazy, useEffect, useState, useCallback, useMemo } from 'react';
 import { FALLBACK_ROBLOX_GAMES } from './data/mockGames';
 import { useSimulatorStore } from './hooks/useSimulatorStore';
 import type { HomeSubTab, LiveRobloxGame, NavTab, PublicRobloxPlayer } from './types';
 import { TopNav } from './components/TopNav';
 import { Sidebar } from './components/Sidebar';
 import { HomeView } from './components/HomeView';
-import { GameDetailsView } from './components/GameDetailsView';
-import { RobuxTransferView } from './components/RobuxTransferView';
-import { LivePlayerSearchView } from './components/LivePlayerSearchView';
-import { FriendsView } from './components/FriendsView';
-import { ProfileView } from './components/ProfileView';
-import { SettingsView } from './components/SettingsView';
-import { SignedOutScreen } from './components/SignedOutScreen';
 import { ToastContainer } from './components/ToastContainer';
 import { SearchOverlay } from './components/SearchOverlay';
+
+const GameDetailsView = lazy(() =>
+  import('./components/GameDetailsView').then((m) => ({ default: m.GameDetailsView })),
+);
+const RobuxTransferView = lazy(() =>
+  import('./components/RobuxTransferView').then((m) => ({ default: m.RobuxTransferView })),
+);
+const LivePlayerSearchView = lazy(() =>
+  import('./components/LivePlayerSearchView').then((m) => ({ default: m.LivePlayerSearchView })),
+);
+const FriendsView = lazy(() =>
+  import('./components/FriendsView').then((m) => ({ default: m.FriendsView })),
+);
+const ProfileView = lazy(() =>
+  import('./components/ProfileView').then((m) => ({ default: m.ProfileView })),
+);
+const SettingsView = lazy(() =>
+  import('./components/SettingsView').then((m) => ({ default: m.SettingsView })),
+);
+const SignedOutScreen = lazy(() =>
+  import('./components/SignedOutScreen').then((m) => ({ default: m.SignedOutScreen })),
+);
 import { apiFetch } from './lib/accessAuth';
 
 interface HomeFeedPayload {
@@ -33,8 +48,7 @@ export default function App() {
   const [homeSubTab, setHomeSubTab] = useState<HomeSubTab>('foryou');
   const [selectedGame, setSelectedGame] = useState<LiveRobloxGame | null>(null);
 
-  const [sidebarExpanded, setSidebarExpanded] = useState(false);
-  const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
+  const [drawerOpen, setDrawerOpen] = useState(false);
 
   const [searchQuery, setSearchQuery] = useState('');
   const [searchResults, setSearchResults] = useState<LiveRobloxGame[]>([]);
@@ -280,11 +294,7 @@ export default function App() {
   };
 
   const handleToggleSidebar = () => {
-    if (window.innerWidth < 768) {
-      setMobileSidebarOpen((prev) => !prev);
-    } else {
-      setSidebarExpanded((prev) => !prev);
-    }
+    setDrawerOpen((prev) => !prev);
   };
 
   const handleSearchFromTopNav = (query: string) => {
@@ -372,11 +382,13 @@ export default function App() {
   if (!store.profile.isLoggedIn) {
     return (
       <>
-        <SignedOutScreen
-          profile={store.profile}
-          onLogin={store.loginAs}
-          onToggleTheme={store.toggleTheme}
-        />
+        <Suspense fallback={null}>
+          <SignedOutScreen
+            profile={store.profile}
+            onLogin={store.loginAs}
+            onToggleTheme={store.toggleTheme}
+          />
+        </Suspense>
         <ToastContainer toasts={store.toasts} onDismiss={store.dismissToast} />
       </>
     );
@@ -403,15 +415,37 @@ export default function App() {
         <Sidebar
           activeTab={activeTab}
           onNavigate={handleNavigate}
-          expanded={sidebarExpanded}
-          mobileOpen={mobileSidebarOpen}
-          onCloseMobile={() => setMobileSidebarOpen(false)}
+          onOpenPlusTab={() => {
+            setSelectedGame(null);
+            setActiveTab('home');
+            setHomeSubTab('plus');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
+          drawerOpen={drawerOpen}
+          onCloseDrawer={() => setDrawerOpen(false)}
           profile={store.profile}
           linkedRobloxPlayer={linkedRobloxPlayer}
+          robuxBalance={store.robuxBalance}
+          friendsCount={store.friends.length}
+          unreadCount={store.notifications.filter((n) => !n.read).length}
           onLogout={store.logout}
+          onShowInfo={(title, description) =>
+            store.pushToast({
+              type: 'info',
+              title,
+              description,
+            })
+          }
         />
 
         <main className="flex-1 min-w-0 p-4 sm:p-6 lg:px-8 lg:py-6">
+          <Suspense
+            fallback={
+              <div className="py-12 flex items-center justify-center">
+                <div className="h-8 w-8 rounded-full border-2 border-neutral-300 dark:border-neutral-700 border-t-blue-500 animate-spin" />
+              </div>
+            }
+          >
           {selectedGame ? (
             <GameDetailsView
               game={selectedGame}
@@ -574,6 +608,7 @@ export default function App() {
               )}
             </>
           )}
+          </Suspense>
         </main>
       </div>
 
