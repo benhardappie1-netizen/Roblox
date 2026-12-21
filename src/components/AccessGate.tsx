@@ -19,6 +19,7 @@ export function AccessGate({ children }: AccessGateProps) {
   const [ownerMode, setOwnerMode] = useState(false);
   const [visitorConfigured, setVisitorConfigured] = useState(true);
   const [ownerConfigured, setOwnerConfigured] = useState(false);
+  const [serverReachable, setServerReachable] = useState(true);
   const [sessionExpiresAt, setSessionExpiresAt] = useState<number | null>(null);
 
   // Visitor access key state
@@ -79,9 +80,15 @@ export function AccessGate({ children }: AccessGateProps) {
         ) => {
           if (cancelled) return;
           if (!data) {
+            setServerReachable(false);
+            setOwnerConfigured(false);
+            setVisitorConfigured(false);
+            setErrorMsg('Unable to reach the key server. Check your deployment and try again.');
+            setOwnerErrorMsg('Unable to reach the key server. Check your deployment and try again.');
             setStatus('locked');
             return;
           }
+          setServerReachable(true);
           setVisitorConfigured(Boolean(data.configured));
           setOwnerConfigured(Boolean(data.ownerConfigured));
           if (data.unlocked) {
@@ -99,7 +106,14 @@ export function AccessGate({ children }: AccessGateProps) {
         },
       )
       .catch(() => {
-        if (!cancelled) setStatus('locked');
+        if (!cancelled) {
+          setServerReachable(false);
+          setOwnerConfigured(false);
+          setVisitorConfigured(false);
+          setErrorMsg('Unable to reach the key server. Check your deployment and try again.');
+          setOwnerErrorMsg('Unable to reach the key server. Check your deployment and try again.');
+          setStatus('locked');
+        }
       });
 
     return () => {
@@ -490,7 +504,11 @@ export function AccessGate({ children }: AccessGateProps) {
                         setOwnerErrorMsg(null);
                       }}
                       placeholder={
-                        ownerConfigured ? 'Enter Owner Key...' : 'Set APP_OWNER_KEY in Secrets'
+                        !serverReachable
+                          ? 'Key server unavailable'
+                          : ownerConfigured
+                            ? 'Enter Owner Key...'
+                            : 'Set APP_OWNER_KEY in Secrets'
                       }
                       disabled={!ownerConfigured}
                       className="w-full h-[54px] pl-4 pr-28 rounded-2xl bg-[#F8FBFF] border border-blue-300 shadow-[0_0_0_3px_rgba(37,99,235,0.08)] focus:border-blue-600 focus:shadow-[0_0_0_4px_rgba(37,99,235,0.16)] font-mono text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none disabled:opacity-50 transition-all"
@@ -601,7 +619,7 @@ export function AccessGate({ children }: AccessGateProps) {
 
       {/* Minimal Footer with subtle Bottom-Right Owner link */}
       <footer className="w-full px-6 py-4 flex items-center justify-between text-xs">
-        <span className="text-slate-500">© {new Date().getFullYear()} My Roblox Simulator</span>
+        <span className="text-slate-500">© {new Date().getFullYear()} Roblox</span>
 
         {(status === 'locked' || status === 'setup') && (
           <button

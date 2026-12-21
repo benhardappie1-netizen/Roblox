@@ -188,7 +188,7 @@ export const INITIAL_TRANSACTIONS: Transaction[] = [
 export const INITIAL_NOTIFICATIONS: NotificationItem[] = [
   {
     id: 'notif-1',
-    title: 'Welcome to My Roblox Simulator',
+    title: 'Welcome to Roblox',
     message: 'Your private simulated wallet starts with 2,500 R$ (Simulated). Browse live Roblox experiences or search real public profiles.',
     timestamp: new Date(Date.now() - 1000 * 60 * 45).toISOString(),
     read: false,

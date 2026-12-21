@@ -339,7 +339,7 @@ export function Sidebar({
             <button
               type="button"
               onClick={() => handleSelect('home')}
-              title="My Roblox Simulator"
+              title="Roblox"
               className="w-10 h-10 rounded-xl flex items-center justify-center text-neutral-900 dark:text-white hover:bg-neutral-100 dark:hover:bg-[#2A2D34] transition-colors"
             >
               <RobloxSquareIcon className="w-5 h-5" />
@@ -529,7 +529,7 @@ export function Sidebar({
                     onCloseDrawer();
                     onShowInfo(
                       'Terms',
-                      'My Roblox Simulator is a local fan simulator. Robux balances and transfers are simulated only.',
+                      'Roblox is a local fan simulator. Robux balances and transfers are simulated only.',
                     );
                   }}
                   className="hover:text-neutral-900 dark:hover:text-white transition-colors"

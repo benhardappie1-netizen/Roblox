@@ -367,7 +367,7 @@ export default function App() {
       store.pushToast({
         type: 'info',
         title: game.name,
-        description: 'Ready in My Roblox Simulator.',
+        description: 'Ready in Roblox.',
       });
     }
   };

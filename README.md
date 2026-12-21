@@ -1,4 +1,4 @@
-#  Roblox 
+# Roblox
 
 A private, local gaming simulator modeled after the Roblox desktop interface—featuring live public Roblox experiences, authentic public player profiles, a simulated Robux wallet & transfer ledger, friends management, dark/light mode, and a live public Roblox player search & simulator-only gifting system.
 

@@ -716,7 +716,7 @@ export function RobuxTransferView({
 
           {plusLearnMoreOpen && (
             <div className="rounded-xl bg-white dark:bg-[#191B1F] border border-neutral-200 dark:border-[#26282E] p-4 text-xs sm:text-sm text-neutral-600 dark:text-[#A1A5AE] leading-relaxed">
-              Roblox Plus plans here are <strong className="text-neutral-900 dark:text-white">simulated memberships</strong> inside My Roblox Simulator. Selecting Plus 500 or Plus 1000 instantly adds the simulated monthly Robux grant to your local balance.
+              Roblox Plus plans here are <strong className="text-neutral-900 dark:text-white">simulated memberships</strong> inside Roblox. Selecting Plus 500 or Plus 1000 instantly adds the simulated monthly Robux grant to your local balance.
             </div>
           )}
 

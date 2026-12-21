@@ -88,7 +88,7 @@ export function TopNav({
           type="button"
           onClick={() => onNavigate('home')}
           className="flex items-center text-left whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 dark:focus-visible:ring-white rounded-lg py-1 px-1"
-          aria-label="My Roblox Simulator Home"
+          aria-label="Roblox Home"
         >
           <span className="hidden" aria-hidden="true">
             <span />

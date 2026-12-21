@@ -552,7 +552,7 @@ export function GameDetailsView({
 
             <div className="p-5 space-y-4">
               <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                Simulated experience session active inside My Roblox Simulator. You can collect a simulated play reward or open the official game page on Roblox.com.
+                Simulated experience session active inside Roblox. You can collect a simulated play reward or open the official game page on Roblox.com.
               </p>
 
               <div className="space-y-2.5">

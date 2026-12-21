@@ -42,7 +42,7 @@ export function SignedOutScreen({
             size="lg"
           />
           <h1 className="font-display font-bold text-2xl text-neutral-900 dark:text-white mt-4">
-            My Roblox Simulator
+            Roblox
           </h1>
           <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-1">
             Private local gaming simulator · No real Roblox login required
